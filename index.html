@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhavya's Synapse · Universal AI Memory & Context Engine</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=20260826_V600"><text y='.9em' font-size='90'>🧠</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260826_V600">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body class="theme-neon-cyan">
+  <!-- 3D WebGL Canvas Layer -->
+  <canvas id="webgl-canvas"></canvas>
+  <div class="cyber-scanlines"></div>
+  <div class="cyber-glow-orb orb-1"></div>
+  <div class="cyber-glow-orb orb-2"></div>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><img src="logo-3d.png?v=20260826_V600" class="brand-3d-logo-img" alt="Logo"></div>
+        <div class="brand-text">
+          <h2>BHAVYA'S SYNAPSE</h2>
+          <span class="badge-tag">UNIVERSAL MEMORY V2.5</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="dashboard">
+          <span class="icon">📊</span> Memory Core
+        </button>
+        <button class="nav-btn" data-tab="graph">
+          <span class="icon">🕸️</span> 3D Neural Graph
+        </button>
+        <button class="nav-btn" data-tab="entities">
+          <span class="icon">🧩</span> Entity Memory
+        </button>
+        <button class="nav-btn" data-tab="extract">
+          <span class="icon">✨</span> AI Auto-Extract
+        </button>
+        <button class="nav-btn" data-tab="sdk">
+          <span class="icon">🔌</span> Ecosystem SDK
+        </button>
+        <button class="nav-btn" data-tab="health">
+          <span class="icon">🏥</span> Memory Health
+        </button>
+        <button class="nav-btn" data-tab="settings">
+          <span class="icon">⚙️</span> Settings &amp; Backup
+        </button>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span>CROSS-APP SYNC: <strong>ACTIVE</strong></span>
+        </div>
+        <div class="channel-info">Channel: <code>bhavya_ai_synapse</code></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="search-bar-container">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="memorySearchInput" placeholder="Semantic search across all cross-app memories, preferences, and code...">
+          <button class="btn-clear-search" id="clearSearchBtn">✕</button>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn-primary" id="openAddMemoryModalBtn">
+            <span>+</span> Add Memory
+          </button>
+          
+          <button class="btn-secondary" id="btnBroadcastPulse" title="Broadcast active memory context across all open AI app tabs via BroadcastChannel">
+            <span>⚡</span> Broadcast Pulse
+          </button>
+          <button class="btn-secondary" id="btnExportVault" title="Export complete memory vault as JSON">
+            <span>💾</span> Export Vault
+          </button>
+          <button class="btn-secondary" id="btnImportVault" title="Import memory vault from JSON">
+            <span>📥</span> Import
+          </button>
+          <input type="file" id="importVaultFileInput" accept=".json" style="display:none;" />
+          <a href="https://bhavyas-ai-hub.vercel.app" class="btn-secondary" target="_blank">
+            <span>🌐</span> Master Hub
+          </a>
+        </div>
+      </header>
+
+      <!-- TAB 1: Memory Core Dashboard -->
+      <section class="tab-content active" id="tab-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🧠</div>
+            <div class="stat-info">
+              <span class="stat-label">Total Memories</span>
+              <h3 id="statTotalMemories">0</h3>
+            </div>
+            <span class="stat-sub">Across 17 Connected Apps</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">🏷️</div>
+            <div class="stat-info">
+              <span class="stat-label">Identified Entities</span>
+              <h3 id="statTotalEntities">0</h3>
+            </div>
+            <span class="stat-sub">People, Projects, Stacks</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-info">
+              <span class="stat-label">Sync Latency</span>
+              <h3>&lt; 5ms</h3>
+            </div>
+            <span class="stat-sub">BroadcastChannel Sync</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">🛡️</div>
+            <div class="stat-info">
+              <span class="stat-label">Memory Privacy</span>
+              <h3>100% Client</h3>
+            </div>
+            <span class="stat-sub">Zero Cloud Leakage</span>
+          </div>
+        </div>
+
+        <!-- Filter Tags Bar -->
+        <div class="filter-bar">
+          <span class="filter-label">Filter by Source:</span>
+          <button class="filter-pill active" data-filter="all">All Sources (17 Apps)</button>
+          <button class="filter-pill" data-filter="AI Assistant">💬 AI Assistant</button>
+          <button class="filter-pill" data-filter="AI Agent">⚡ AI Agent</button>
+          <button class="filter-pill" data-filter="Coding Tutor">💻 Coding Tutor</button>
+          <button class="filter-pill" data-filter="DocuMind">📄 DocuMind</button>
+          <button class="filter-pill" data-filter="Command OS">🖥️ Command OS</button>
+          <button class="filter-pill" data-filter="Media Studio">🎬 Media Studio</button>
+          <button class="filter-pill" data-filter="Flow Studio">🧩 Flow Studio</button>
+          <button class="filter-pill" data-filter="Audio Lab">🎵 Audio Lab</button>
+          <button class="filter-pill" data-filter="Vision Lab">👁️ Vision Lab</button>
+        </div>
+
+        <!-- Memory Cards Grid -->
+        <div class="memories-container">
+          <div class="memories-header">
+            <h3>Stored Memories & Context Vectors</h3>
+            <span class="count-badge" id="memoriesCountBadge">Showing 0 memories</span>
+          </div>
+          <div class="memories-grid" id="memoriesGrid">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 3D Neural Memory Graph -->
+      <section class="tab-content" id="tab-graph">
+        <div class="graph-view-wrapper">
+          <div class="graph-controls">
+            <div class="control-group">
+              <label>Cluster by:</label>
+              <select id="graphClusterSelect">
+                <option value="category">Category</option>
+                <option value="source">Source App</option>
+                <option value="importance">Importance</option>
+              </select>
+            </div>
+            <button class="btn-ghost" id="btnResetGraphView">Reset Camera</button>
+            <button class="btn-ghost" id="btnSimulateSynapse">⚡ Fire Neural Pulse</button>
+          </div>
+          <canvas id="neuralCanvas"></canvas>
+          <div class="graph-overlay-info" id="graphOverlayInfo">
+            <h4>Neural Graph Active</h4>
+            <p>Click on any node to view semantic connections and context memory.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Entity Memory Graph -->
+      <section class="tab-content" id="tab-entities">
+        <div class="entities-container">
+          <div class="section-title-row">
+            <div>
+              <h3>Entity Knowledge Graph</h3>
+              <p>Recognized subjects, technologies, preferences, and personal attributes extracted across all apps.</p>
+            </div>
+            <button class="btn-primary" id="btnNewEntity">+ New Entity</button>
+          </div>
+          <div class="entities-grid" id="entitiesGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AI Auto-Extractor -->
+      <section class="tab-content" id="tab-extract">
+        <div class="extract-panel">
+          <div class="extract-header">
+            <h3>✨ AI Context & Memory Auto-Extractor</h3>
+            <p>Paste any conversation, meeting notes, code snippet, or resume. The AI will extract structured memories and sync them across all 17 apps.</p>
+          </div>
+          <div class="extract-body">
+            <textarea id="extractInputText" placeholder="Paste conversation transcript, project notes, user background, or coding preferences here..."></textarea>
+            <div class="extract-actions">
+              <button class="btn-primary" id="btnRunAIExtraction">
+                <span>⚡</span> Run Neural Extraction
+              </button>
+              <button class="btn-secondary" id="btnLoadSampleText">Load Sample Transcript</button>
+            </div>
+            <div class="extract-results" id="extractResultsContainer" style="display: none;">
+              <h4>Extracted Memories Ready for Cross-App Sync:</h4>
+              <div class="extracted-items-list" id="extractedItemsList"></div>
+              <button class="btn-success" id="btnCommitExtractedMemories">Save & Sync to All Apps</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Ecosystem SDK Integration -->
+      <section class="tab-content" id="tab-sdk">
+        <div class="sdk-panel">
+          <div class="sdk-header">
+            <h3>🔌 1-Line Drop-in SDK for Bhavya's AI Apps</h3>
+            <p>Embed this script into any web application to enable real-time memory reading, writing, and cross-tab synchronisation.</p>
+          </div>
+          <div class="code-block-wrapper">
+            <div class="code-header">
+              <span>HTML Embed Snippet</span>
+              <button class="btn-copy" id="btnCopySdkSnippet">Copy Code</button>
+            </div>
+            <pre><code>&lt;script src="https://bhavyas-synapse.vercel.app/synapse-sdk.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  // Initialize Synapse Memory in your app
+  const synapse = new BhavyaSynapse({ appName: "Bhavya's AI App" });
+
+  // 1. Recall relevant memories for a prompt
+  const memories = synapse.search("user preferred programming language");
+  console.log("Retrieved context:", memories);
+
+  // 2. Remember a new fact
+  synapse.remember({
+    text: "User is building a high-frequency trading bot in C++ and Python.",
+    category: "project",
+    importance: 5
+  });
+
+  // 3. Listen for memories created in other tabs live
+  synapse.onMemoryAdded((memory) => {
+    console.log("Live memory received from another app:", memory);
+  });
+&lt;/script&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6.5: Memory Health Dashboard -->
+      <section class="tab-content" id="tab-health">
+        <div style="padding:24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+            <div>
+              <h3 style="font-size:16px;color:#f0f4fc;margin:0 0 4px;">🏥 Memory Health Dashboard</h3>
+              <p style="font-size:12px;color:#8899b5;margin:0;">Live stats on memory quality, staleness, and coverage.</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-secondary" onclick="runMemoryHealthScan()" id="btn-health-scan">🔍 Run Health Scan</button>
+              <button class="btn-secondary" onclick="openDeduplicationModal()" id="btn-dedupe-scan" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);">⚡ Deduplicate</button>
+              <button class="btn-secondary" onclick="cleanStaleMemories()" id="btn-clean-stale" style="color:#f87171;border-color:rgba(248,113,113,0.4);">🗑️ Clean Stale</button>
+            </div>
+          </div>
+
+          <!-- Health Stat Cards -->
+          <div id="health-stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px;">
+            <div class="stat-card"><div class="stat-icon">🧠</div><div class="stat-info"><span class="stat-label">Total Memories</span><h3 id="health-total">0</h3></div></div>
+            <div class="stat-card"><div class="stat-icon">🟢</div><div class="stat-info"><span class="stat-label">Healthy (≤7d)</span><h3 id="health-fresh" style="color:#10b981;">0</h3></div></div>
+            <div class="stat-card"><div class="stat-icon">🟡</div><div class="stat-info"><span class="stat-label">Aging (7–30d)</span><h3 id="health-aging" style="color:#f59e0b;">0</h3></div></div>
+            <div class="stat-card"><div class="stat-icon">🔴</div><div class="stat-info"><span class="stat-label">Stale (&gt;30d)</span><h3 id="health-stale" style="color:#f87171;">0</h3></div></div>
+            <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-info"><span class="stat-label">High Importance</span><h3 id="health-highimp">0</h3></div></div>
+            <div class="stat-card"><div class="stat-icon">🕐</div><div class="stat-info"><span class="stat-label">Oldest Memory</span><h3 id="health-oldest" style="font-size:13px;">—</h3></div></div>
+          </div>
+
+          <!-- Category Breakdown -->
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;padding:18px;margin-bottom:16px;">
+            <h4 style="font-size:13px;color:#f0f4fc;margin:0 0 14px;">📊 Category Breakdown</h4>
+            <div id="health-category-bars"></div>
+          </div>
+
+          <!-- Source App Breakdown -->
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;padding:18px;">
+            <h4 style="font-size:13px;color:#f0f4fc;margin:0 0 14px;">📱 Source App Coverage</h4>
+            <div id="health-source-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: Settings & Export -->
+      <section class="tab-content" id="tab-settings">
+        <div class="settings-panel">
+          <div class="settings-card">
+            <h3>Backup & Export</h3>
+            <p>Download all stored memories and entity relationships for offline backup.</p>
+            <div class="settings-actions">
+              <button class="btn-primary" id="btnExportJSON">📥 Export JSON</button>
+              <button class="btn-secondary" id="btnExportMarkdown">📑 Export Markdown</button>
+              <label class="btn-secondary file-upload-label">
+                📤 Import JSON Backup
+                <input type="file" id="importFileInput" accept=".json" style="display: none;">
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-card danger-zone">
+            <h3>Memory Wipe Zone</h3>
+            <p>Purge all stored context vectors and reset the memory graph.</p>
+            <button class="btn-danger" id="btnWipeAllMemories">🗑️ Purge All Stored Memory</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Memory Modal -->
+  <div class="modal-overlay" id="addMemoryModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>+ Add New Context Memory</h3>
+        <button class="modal-close-btn" id="closeAddMemoryModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Memory / Fact Description</label>
+          <textarea id="newMemoryText" placeholder="e.g. Bhavya prefers Tailwind CSS and clean modular JavaScript architecture..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Source App</label>
+            <select id="newMemorySource">
+              <option value="AI Assistant">💬 Bhavya's AI Assistant</option>
+              <option value="AI Agent">⚡ Bhavya's AI Agent</option>
+              <option value="Coding Tutor">💻 Bhavya's AI Coding Tutor</option>
+              <option value="DocuMind">📄 Bhavya's DocuMind</option>
+              <option value="Command OS">🖥️ Bhavya's Command OS</option>
+              <option value="Media Studio">🎬 Bhavya's AI Media Studio</option>
+              <option value="Flow Studio">🧩 Bhavya's AI Flow Studio</option>
+              <option value="Audio Lab">🎵 Bhavya's AI Audio Lab</option>
+              <option value="Vision Lab">👁️ Bhavya's AI Vision Lab</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="newMemoryCategory">
+              <option value="Preference">Preference</option>
+              <option value="Tech Stack">Tech Stack</option>
+              <option value="Project Goal">Project Goal</option>
+              <option value="Personal Fact">Personal Fact</option>
+              <option value="Code Pattern">Code Pattern</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelAddMemoryBtn">Cancel</button>
+        <button class="btn-primary" id="saveMemoryBtn">Save Memory</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="synapse-sdk.js"></script>
+  <script src="app.js?v=20260826_V600"></script>
+  <script src="/omni-palette.js?v=20260826_V600"></script>
+  <script src="./universal-ecosystem-hud.js"></script>
+</body>
+</html>
