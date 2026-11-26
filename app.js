@@ -1,19 +1,98 @@
 /**
  * ══════════════════════════════════════════════════════════════════
  * APPLICATION: Bhavya's Synapse Memory (app.js)
- * SUBSYSTEM: Universal Memory Dashboard, 3D Neural Galaxy & Knowledge Graph
- * 
- * CORE CAPABILITIES:
- * 1. 3D WebGL Neural Galaxy: Interactive Three.js particle constellation
- *    visualizing clusters of episodic and semantic memories.
- * 2. 2D Interactive Force-Directed Knowledge Graph: Physics-based node network
- *    connecting entities, personas, and cross-application interactions.
- * 3. Seed Memory Vault: Stores Bhavya's foundational developer preferences,
- *    aesthetic guidelines, tech stack configurations, and project goals.
- * 4. Multi-App Memory Injection & Search: Keyword and cosine-similarity memory
- *    querying with 1-click test retrieval.
+ * ARCHITECTURE: Bhavya's Multi-Agent Ecosystem Standard
+ *
+ * 📋 MASTER TABLE OF CONTENTS:
+ * 📍 [SECTION 1] - DOM ELEMENT BINDINGS & MEMORY METRICS STATE
+ *    👉 Dashboard statistics, search filters, entity rosters, and memory state
+ *
+ * 📍 [SECTION 2] - STORAGE & CROSS-APP MEMORY SYNC
+ *    👉 LocalStorage memory bank, tag indexing, and JSON export/import
+ *
+ * 📍 [SECTION 3] - GLOBAL ECOSYSTEM KEY BRIDGE & EXTRACTION API
+ *    👉 Universal key bridge for autonomous entity extraction via LLMs
+ *
+ * 📍 [SECTION 4] - 3D NEURAL GALAXY (THREE.JS) & 2D FORCE KNOWLEDGE GRAPH
+ *    👉 WebGL particle galaxy and physics-based entity relationship network
+ *
+ * 📍 [SECTION 5] - AUTONOMOUS MEMORY EXTRACTION & HEALTH AUDITOR
+ *    👉 LLM-driven memory clustering, redundancy pruning, and health diagnostics
+ *
+ * 📍 [SECTION 6] - UI EVENT LISTENERS, SHORTCUTS & SEARCH CONTROLS
+ *    👉 Memory modal management, search filtering, Ctrl+Enter trigger, and hotkeys
+ *
  * ══════════════════════════════════════════════════════════════════
  */
+
+
+// ══════════════════════════════════════════════════════════════════
+// UNIVERSAL ECOSYSTEM KEY BRIDGE (Pillar 1: Single Source of Truth)
+// Resolves API keys across all 24 apps seamlessly from localStorage
+// ══════════════════════════════════════════════════════════════════
+function getGlobalApiKey(provider) {
+  if (!provider) return '';
+  const p = provider.toLowerCase().trim();
+  const direct = localStorage.getItem('bhavya_global_' + p + '_key');
+  if (direct) return direct;
+  if (p === 'gemini' || p === 'google') {
+    return localStorage.getItem('bhavya_ai_gemini_key') || localStorage.getItem('bhavya_gemini_key') || localStorage.getItem('tutor_gemini_key') || '';
+  }
+  if (p === 'groq') {
+    return localStorage.getItem('bhavya_ai_groq_key') || localStorage.getItem('bhavya_groq_key') || localStorage.getItem('tutor_groq_key') || '';
+  }
+  if (p === 'openrouter') {
+    return localStorage.getItem('bhavya_ai_openrouter_key') || localStorage.getItem('bhavya_openrouter_key') || localStorage.getItem('tutor_openrouter_key') || '';
+  }
+  if (p === 'openai') {
+    return localStorage.getItem('bhavya_ai_openai_key') || localStorage.getItem('bhavya_openai_key') || localStorage.getItem('tutor_openai_key') || '';
+  }
+  if (p === 'anthropic') {
+    return localStorage.getItem('bhavya_ai_anthropic_key') || localStorage.getItem('tutor_anthropic_key') || '';
+  }
+  return localStorage.getItem('tutor_' + p + '_key') || '';
+}
+
+
+// ══════════════════════════════════════════════════════════════════
+// UNIVERSAL PRODUCTIVITY SHORTCUTS & SESSION PRESERVATION
+// Features: Ctrl+Enter (Execute), Esc (Stop/Dismiss), Draft Auto-Save
+// ══════════════════════════════════════════════════════════════════
+(function initEcosystemProductivity() {
+  if (typeof window === 'undefined') return;
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1. Auto-Draft Restore & Persistence
+    const draftKey = 'bhavya_draft_synapse_memory';
+    const inputEl = document.getElementById('memoryTextInput') || document.querySelector('textarea, input[type="text"]');
+    if (inputEl) {
+      const savedDraft = localStorage.getItem(draftKey);
+      if (savedDraft && !inputEl.value) {
+        inputEl.value = savedDraft;
+      }
+      inputEl.addEventListener('input', () => {
+        localStorage.setItem(draftKey, inputEl.value);
+      });
+    }
+
+    // 2. Universal Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      // Ctrl+Enter or Cmd+Enter to execute primary action
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const btn = document.getElementById('saveMemoryBtn') || document.querySelector('.btn-primary, button[type="submit"]');
+        if (btn && !btn.disabled) {
+          e.preventDefault();
+          btn.click();
+        }
+      }
+      // Escape to close active modals
+      if (e.key === 'Escape') {
+        const closeBtn = document.querySelector('.modal.active .close, .modal-close, [data-dismiss="modal"]');
+        if (closeBtn) closeBtn.click();
+      }
+    });
+  });
+})();
+
 
 // 2D Neural Graph Tab State
 let graphCanvas = null;
